@@ -25,6 +25,746 @@
     <link rel="stylesheet" href="css/flaticon.css" />
     <link rel="stylesheet" href="css/icomoon.css" />
     <link rel="stylesheet" href="css/style.css" />
+    <style>
+      /* Modern Profile Image Styling */
+      .ftco-about .img-about {
+        padding: 12px;
+        background: linear-gradient(135deg, rgba(255, 172, 0, 0.08), rgba(0, 0, 0, 0.05));
+        border-radius: 16px;
+        position: relative;
+        overflow: hidden;
+        max-width: 380px;
+        margin: 0 auto;
+      }
+      
+      .ftco-about .img-about::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(135deg, #FFAC00, #FF8C00);
+        border-radius: 16px;
+        padding: 2px;
+        mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+        mask-composite: exclude;
+        opacity: 0.5;
+        transition: opacity 0.3s ease;
+      }
+      
+      .ftco-about .img-about .img {
+        border-radius: 12px;
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        overflow: hidden;
+        transform: translateY(0);
+        transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        position: relative;
+        cursor: pointer;
+        aspect-ratio: 1;
+      }
+      
+      .ftco-about .img-about .img::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(
+          to bottom,
+          transparent 0%,
+          transparent 70%,
+          rgba(255, 172, 0, 0.7) 100%
+        );
+        opacity: 0;
+        transition: opacity 0.3s ease;
+      }
+      
+      .ftco-about .img-about .img::after {
+        content: 'View Profile';
+        position: absolute;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%) translateY(20px);
+        color: white;
+        font-weight: 500;
+        font-size: 14px;
+        letter-spacing: 1px;
+        opacity: 0;
+        transition: all 0.3s ease;
+      }
+      
+      /* Hover Effects */
+      .ftco-about .img-about:hover::before {
+        opacity: 1;
+      }
+      
+      .ftco-about .img-about:hover .img {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 40px rgba(255, 172, 0, 0.2);
+      }
+      
+      .ftco-about .img-about .img:hover::before {
+        opacity: 1;
+      }
+      
+      .ftco-about .img-about .img:hover::after {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+      }
+      
+      /* Animations */
+      @keyframes wave {
+        0%, 100% { transform: rotate(0deg); }
+        25% { transform: rotate(-10deg); }
+        75% { transform: rotate(10deg); }
+      }
+      
+      @keyframes bounce {
+        0% { transform: translateY(0px); }
+        100% { transform: translateY(-5px); }
+      }
+      
+      /* Speech bubble */
+      .speech-bubble {
+        position: absolute;
+        top: -100px;
+        right: 50px;
+        background: white;
+        padding: 10px 15px;
+        border-radius: 20px;
+        font-size: 14px;
+        font-weight: bold;
+        color: #333;
+        opacity: 0;
+        transform: scale(0) translateY(20px);
+        transition: all 0.3s ease;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        border: 2px solid #FFAC00;
+        z-index: 11;
+      }
+      
+      .speech-bubble::after {
+        content: '';
+        position: absolute;
+        bottom: -8px;
+        right: 20px;
+        width: 0;
+        height: 0;
+        border-left: 8px solid transparent;
+        border-right: 8px solid transparent;
+        border-top: 8px solid white;
+      }
+      
+      .speech-bubble::before {
+        content: '';
+        position: absolute;
+        bottom: -10px;
+        right: 19px;
+        width: 0;
+        height: 0;
+        border-left: 9px solid transparent;
+        border-right: 9px solid transparent;
+        border-top: 9px solid #FFAC00;
+      }
+      
+      .ftco-about .img-about:hover .speech-bubble {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+      
+      /* Enhanced Contact Section Styling */
+      .contact-section {
+        position: relative;
+        overflow: hidden;
+      }
+      
+      .contact-section::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: 
+          radial-gradient(circle at 20% 20%, rgba(255, 172, 0, 0.1) 0%, transparent 50%),
+          radial-gradient(circle at 80% 80%, rgba(0, 0, 0, 0.1) 0%, transparent 50%);
+        z-index: 0;
+      }
+      
+      .contact-section .container {
+        position: relative;
+        z-index: 1;
+      }
+      
+      /* Contact form styling */
+      .contact-form {
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(248, 249, 250, 0.95));
+        backdrop-filter: blur(10px);
+        border-radius: 25px;
+        padding: 40px;
+        box-shadow: 
+          0 25px 50px rgba(0, 0, 0, 0.2),
+          0 0 0 1px rgba(255, 172, 0, 0.1),
+          inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        border: 2px solid transparent;
+        background-clip: padding-box;
+        transform: perspective(1000px) rotateY(5deg);
+        transition: all 0.4s ease;
+        position: relative;
+        overflow: hidden;
+        height: 100%;
+        min-height: 600px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      
+      .contact-form::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(135deg, #FFAC00, #FF8C00, #FFAC00);
+        border-radius: 25px;
+        padding: 2px;
+        mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+        mask-composite: exclude;
+        z-index: -1;
+      }
+      
+      .contact-form:hover {
+        transform: perspective(1000px) rotateY(0deg) scale(1.02);
+        box-shadow: 
+          0 35px 70px rgba(255, 172, 0, 0.3),
+          0 0 0 1px rgba(255, 172, 0, 0.2),
+          inset 0 1px 0 rgba(255, 255, 255, 0.3);
+      }
+      
+      /* Form inputs styling */
+      .contact-form .form-control {
+        background: rgba(255, 255, 255, 0.9);
+        border: 2px solid rgba(255, 172, 0, 0.2);
+        border-radius: 15px;
+        padding: 15px 20px;
+        font-size: 16px;
+        transition: all 0.3s ease;
+        backdrop-filter: blur(5px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      }
+      
+      .contact-form .form-control:focus {
+        border-color: #FFAC00;
+        box-shadow: 
+          0 0 0 3px rgba(255, 172, 0, 0.2),
+          0 10px 25px rgba(255, 172, 0, 0.1);
+        background: rgba(255, 255, 255, 1);
+        transform: translateY(-2px);
+      }
+      
+      .contact-form .form-control::placeholder {
+        color: rgba(0, 0, 0, 0.6);
+        font-weight: 500;
+      }
+      
+      /* Submit button styling */
+      .contact-form .btn-primary {
+        background: linear-gradient(135deg, #FFAC00, #FF8C00);
+        border: none;
+        border-radius: 15px;
+        padding: 15px 30px;
+        font-weight: bold;
+        font-size: 16px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        box-shadow: 
+          0 10px 25px rgba(255, 172, 0, 0.4),
+          inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+      }
+      
+      .contact-form .btn-primary::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+        transition: left 0.5s ease;
+      }
+      
+      .contact-form .btn-primary:hover {
+        transform: translateY(-3px) scale(1.05);
+        box-shadow: 
+          0 15px 35px rgba(255, 172, 0, 0.5),
+          inset 0 1px 0 rgba(255, 255, 255, 0.3);
+        background: linear-gradient(135deg, #FF8C00, #FFAC00);
+      }
+      
+      .contact-form .btn-primary:hover::before {
+        left: 100%;
+      }
+      
+      .contact-form .btn-primary:active {
+        transform: translateY(-1px) scale(1.02);
+      }
+      
+      /* Contact section image styling */
+      .contact-section .img {
+        border-radius: 25px;
+        box-shadow: 
+          0 25px 50px rgba(0, 0, 0, 0.3),
+          0 0 0 1px rgba(255, 172, 0, 0.1);
+        border: 4px solid transparent;
+        background: linear-gradient(135deg, #FFAC00, #FF8C00) border-box;
+        background-clip: padding-box, border-box;
+        overflow: hidden;
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        transform: perspective(1000px) rotateY(-5deg);
+        transition: all 0.4s ease;
+        position: relative;
+        height: 100%;
+        min-height: 600px;
+      }
+      
+      .contact-section .img::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(135deg, 
+          rgba(255, 172, 0, 0.1) 0%, 
+          transparent 50%, 
+          rgba(0, 0, 0, 0.1) 100%);
+        border-radius: 21px;
+        z-index: 1;
+        pointer-events: none;
+      }
+      
+      .contact-section .img:hover {
+        transform: perspective(1000px) rotateY(0deg) scale(1.03);
+        box-shadow: 
+          0 35px 70px rgba(255, 172, 0, 0.3),
+          0 0 0 1px rgba(255, 172, 0, 0.2),
+          inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      }
+      
+      /* Contact info cards */
+      .contact-info .box {
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 172, 0, 0.05));
+        backdrop-filter: blur(10px);
+        border-radius: 20px;
+        border: 2px solid rgba(255, 172, 0, 0.2);
+        transition: all 0.3s ease;
+        transform: perspective(1000px) rotateX(5deg);
+      }
+      
+      .contact-info .box:hover {
+        transform: perspective(1000px) rotateX(0deg) translateY(-10px);
+        box-shadow: 0 20px 40px rgba(255, 172, 0, 0.2);
+        border-color: rgba(255, 172, 0, 0.4);
+      }
+      
+      .contact-info .box .icon {
+        background: linear-gradient(135deg, #FFAC00, #FF8C00);
+        border-radius: 50%;
+        width: 60px;
+        height: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px;
+        box-shadow: 0 10px 25px rgba(255, 172, 0, 0.3);
+        transition: all 0.3s ease;
+      }
+      
+      .contact-info .box:hover .icon {
+        transform: scale(1.1) rotate(5deg);
+        box-shadow: 0 15px 35px rgba(255, 172, 0, 0.4);
+      }
+      
+      /* Responsive design */
+      @media (max-width: 991.98px) {
+        .contact-form {
+          transform: perspective(800px) rotateY(2deg);
+          padding: 30px;
+          min-height: 500px;
+        }
+        
+        .contact-form:hover {
+          transform: perspective(800px) rotateY(0deg) scale(1.01);
+        }
+        
+        .contact-section .img {
+          transform: perspective(800px) rotateY(-2deg);
+          min-height: 500px;
+        }
+        
+        .contact-section .img:hover {
+          transform: perspective(800px) rotateY(0deg) scale(1.02);
+        }
+      }
+      
+      @media (max-width: 767.98px) {
+        .contact-form {
+          transform: none;
+          padding: 25px;
+          border-radius: 20px;
+          min-height: 450px;
+        }
+        
+        .contact-form:hover {
+          transform: scale(1.01);
+        }
+        
+        .contact-section .img {
+          transform: none;
+          min-height: 400px;
+          border-radius: 20px;
+        }
+        
+        .contact-section .img:hover {
+          transform: scale(1.02);
+        }
+        
+        .contact-info .box {
+          transform: none;
+          margin-bottom: 20px;
+        }
+        
+        .contact-info .box:hover {
+          transform: translateY(-5px);
+        }
+      }
+      
+      @media (max-width: 575.98px) {
+        .contact-form {
+          min-height: 400px;
+          padding: 20px;
+        }
+        
+        .contact-section .img {
+          min-height: 350px;
+        }
+      }
+      
+      /* Loading animation */
+      .contact-form {
+        animation: slideInRight 0.8s ease-out;
+      }
+      
+      .contact-section .img {
+        animation: slideInLeft 0.8s ease-out;
+      }
+      
+      @keyframes slideInRight {
+        from {
+          opacity: 0;
+          transform: perspective(1000px) rotateY(5deg) translateX(50px);
+        }
+        to {
+          opacity: 1;
+          transform: perspective(1000px) rotateY(5deg) translateX(0);
+        }
+      }
+      
+      @keyframes slideInLeft {
+        from {
+          opacity: 0;
+          transform: perspective(1000px) rotateY(-5deg) translateX(-50px);
+        }
+        to {
+          opacity: 1;
+          transform: perspective(1000px) rotateY(-5deg) translateX(0);
+        }
+      }
+      
+      /* Enhanced About Info Styling */
+      .about-info li {
+        margin-bottom: 15px;
+        padding: 8px 0;
+        border-bottom: 1px solid rgba(255, 172, 0, 0.1);
+        transition: all 0.3s ease;
+      }
+      
+      .about-info li:hover {
+        background: rgba(255, 172, 0, 0.05);
+        border-radius: 8px;
+        padding: 8px 12px;
+        margin: 0 -12px 15px -12px;
+        border-bottom: 1px solid rgba(255, 172, 0, 0.2);
+      }
+      
+      .about-info li span:first-child {
+        font-weight: 600;
+        color: #FFAC00;
+        min-width: 140px;
+        margin-right: 15px;
+      }
+      
+      .about-info li span:last-child {
+        color: #E5E5E5;
+        word-break: break-all;
+      }
+      
+      /* Email specific styling */
+      .about-info li:has(span:contains("Email")) {
+        background: rgba(255, 172, 0, 0.03);
+        border-radius: 6px;
+        padding: 10px 8px;
+        margin-bottom: 12px;
+      }
+      
+      .about-info li:has(span:contains("Email")) span:first-child {
+        color: #FF8C00;
+        font-weight: 700;
+      }
+      
+      /* Mobile touch support */
+      @media (max-width: 768px) {
+        .waving-character {
+          width: 100px;
+          height: 100px;
+          font-size: 50px;
+          top: -50px;
+          right: -15px;
+        }
+        
+        .speech-bubble {
+          top: -80px;
+          right: 40px;
+          font-size: 12px;
+          padding: 8px 12px;
+        }
+        
+        .about-info li span:first-child {
+          min-width: 120px;
+          font-size: 14px;
+        }
+        
+        .about-info li span:last-child {
+          font-size: 14px;
+        }
+      }
+
+      /* Unified sizing for contact columns */
+      .contact-section .row.no-gutters,
+      .contact-section .row {
+        align-items: stretch;
+      }
+      
+      .contact-section .col-md-6,
+      .contact-section .order-md-last {
+        display: flex;
+      }
+      
+      .contact-section .contact-form,
+      .contact-section .img {
+        flex: 1 1 auto;
+      }
+      
+      /* Prefer aspect-ratio so both sides feel balanced */
+      .contact-section .img,
+      .contact-section .contact-form {
+        aspect-ratio: 4 / 3; /* matches a common photo/form proportion */
+        min-height: 520px;
+      }
+
+      /* Override earlier min-heights on breakpoints to keep parity */
+      @media (max-width: 991.98px) {
+        .contact-section .img,
+        .contact-section .contact-form {
+          aspect-ratio: 4 / 3;
+          min-height: 480px;
+        }
+      }
+      
+      @media (max-width: 767.98px) {
+        .contact-section .img,
+        .contact-section .contact-form {
+          aspect-ratio: auto; /* stack vertically, let height fit content */
+          min-height: 420px;
+        }
+      }
+      
+      @media (max-width: 575.98px) {
+        .contact-section .img,
+        .contact-section .contact-form {
+          min-height: 360px;
+        }
+      }
+
+      /* Resume Modal Styling */
+      #resumeModal .modal-content {
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 20px;
+        border: none;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        backdrop-filter: blur(10px);
+      }
+
+      #resumeModal .modal-header {
+        border-bottom: none;
+        padding: 2rem 2rem 1rem;
+      }
+
+      #resumeModal .modal-title {
+        color: #333;
+        font-weight: 700;
+        font-size: 1.8rem;
+        background: linear-gradient(135deg, #FFAC00, #FF8C00);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      #resumeModal .modal-body {
+        padding: 1rem 2rem 2rem;
+      }
+
+      /* Resume Cards */
+      .resume-card {
+        perspective: 1500px;
+        height: 400px;
+        cursor: pointer;
+      }
+
+      .resume-card-inner {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        text-align: center;
+        transition: transform 0.8s;
+        transform-style: preserve-3d;
+        border-radius: 20px;
+      }
+
+      .resume-card:hover .resume-card-inner {
+        transform: rotateY(180deg);
+      }
+
+      .resume-card-front, .resume-card-back {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        backface-visibility: hidden;
+        border-radius: 20px;
+        padding: 2rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .resume-card-front {
+        background: linear-gradient(135deg, #ffffff, #f8f9fa);
+        border: 2px solid rgba(255, 172, 0, 0.1);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+      }
+
+      .resume-card-back {
+        background: linear-gradient(135deg, #FFAC00, #FF8C00);
+        color: white;
+        transform: rotateY(180deg);
+        box-shadow: 0 10px 20px rgba(255, 172, 0, 0.2);
+      }
+
+      .icon-circle {
+        width: 100px;
+        height: 100px;
+        background: linear-gradient(135deg, #FFAC00, #FF8C00);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 1.5rem;
+        box-shadow: 0 10px 20px rgba(255, 172, 0, 0.2);
+      }
+
+      .icon-circle i {
+        font-size: 40px;
+        color: white;
+      }
+
+      .resume-card h3 {
+        color: #333;
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+      }
+
+      .resume-card p {
+        color: #666;
+        margin-bottom: 1.5rem;
+      }
+
+      .features {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        text-align: left;
+      }
+
+      .features li {
+        margin-bottom: 0.5rem;
+        color: #555;
+      }
+
+      .features li i {
+        color: #FFAC00;
+        margin-right: 0.5rem;
+      }
+
+      .download-btn {
+        background: white;
+        color: #FFAC00;
+        padding: 1rem 2rem;
+        border-radius: 50px;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        margin-top: 1.5rem;
+        transition: all 0.3s ease;
+      }
+
+      .download-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        color: #FF8C00;
+      }
+
+      .download-btn i {
+        margin-right: 0.5rem;
+        transition: transform 0.3s ease;
+      }
+
+      .download-btn:hover i {
+        transform: translateY(2px);
+      }
+
+      /* Modal Animation */
+      .modal.fade .modal-dialog {
+        transform: scale(0.7);
+        opacity: 0;
+        transition: all 0.3s ease-in-out;
+      }
+
+      .modal.show .modal-dialog {
+        transform: scale(1);
+        opacity: 1;
+      }
+    </style>
   </head>
 
   <body data-spy="scroll" data-target=".site-navbar-target" data-offset="300">
@@ -33,7 +773,7 @@
       id="ftco-navbar"
     >
       <div class="container">
-        <a class="navbar-brand" href="index.html">Ahsan Khan</a>
+        <a class="navbar-brand" href="index.html">Keeistu M S</a>
         <button
           class="navbar-toggler js-fh5co-nav-toggle fh5co-nav-toggle"
           type="button"
@@ -83,13 +823,13 @@
           <div class="col-lg-8 col-md-6 ftco-animate d-flex align-items-center">
             <div class="text text-center">
               <span class="subheading">Hey! I am</span>
-              <h1>Ahsan Khan</h1>
+              <h1>Keeistu M S</h1>
               <h2>
                 I like
                 <span
                   class="txt-rotate"
                   data-period="2000"
-                  data-rotate='[ "Coding.", "Software Development", "Problem Solving.", "Photography.", "Books."]'
+                  data-rotate='[ "Vibe Coding.", "Data Science.", "Python.", "Problem Solving.", "Photography.", "Books.","Data Analysis.","Machine Learning.","Bioinformatics.","Agile Management.","Biotechnology."]'
                 ></span>
               </h2>
             </div>
@@ -115,8 +855,12 @@
               <div class="overlay"></div>
               <div
                 class="img d-flex align-self-stretch align-items-center"
-                style="background-image: url(images/about.jpeg)"
+                style="background-image: url(images/my-photo.jpeg)"
               ></div>
+              <!-- Waving character -->
+              <div class="waving-character"></div>
+              <!-- Speech bubble -->
+              <div class="speech-bubble">Hi there! 👋</div>
             </div>
           </div>
           <div class="col-md-6 col-lg-6 pl-md-5 py-5">
@@ -124,26 +868,101 @@
               <div class="col-md-12 heading-section ftco-animate">
                 <h2 class="mb-4">About Me</h2>
                 <p>Here's a little about me</p>
-                <ul class="about-info mt-4 px-md-0 px-2">
-                  <li class="d-flex"><span>Name:</span><span>test</span></li>
+                <ul class="about-info mt-4 px-md-0 px-5">
+                  <li class="d-flex"><span>Name:</span><span>Keeistu M S</span></li>
                   <li class="d-flex">
-                    <span>Email:</span><span>test@gmail.com</span>
+                    <span>Email (Personal):</span><span>keeistu25@gmail.com</span>
                   </li>
                   <li class="d-flex">
-                    <span>Phone:</span><span>+92 XXX XXXXXXX</span>
+                    <span>Email (Professional):</span><span>keeistu.bt22@bitsathy.ac.in</span>
                   </li>
                   <li class="d-flex">
-                    <span>Country:</span> <span>Pakistan</span>
+                    <span>Phone:</span><span>+91 6379303505</span>
                   </li>
-                  <li class="d-flex"><span>City:</span><span>Karachi</span></li>
+                  <li class="d-flex">
+                    <span>Country:</span><span>India</span>
+                  </li>
+                  <li class="d-flex"><span>State:</span><span>Tamil Nadu
+                  </span></li>
+                  <li class="d-flex"><span>City:</span><span>Madurai</span></li>
                 </ul>
               </div>
             </div>
             <div class="counter-wrap ftco-animate d-flex mt-md-3">
               <div class="text">
                 <p>
-                  <a href="" class="btn btn-primary py-3 px-3">Download CV</a>
+                  <button class="btn btn-primary py-3 px-3" data-toggle="modal" data-target="#resumeModal">Download Resume</button>
                 </p>
+              </div>
+            </div>
+
+            <!-- Resume Modal -->
+            <div class="modal fade" id="resumeModal" tabindex="-1" role="dialog" aria-labelledby="resumeModalLabel" aria-hidden="true">
+              <div class="modal-dialog modal-lg" role="document">
+                <div class="modal-content">
+                  <div class="modal-header">
+                    <h4 class="modal-title" id="resumeModalLabel">Select Your Resume</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                      <span aria-hidden="true">&times;</span>
+                    </button>
+                  </div>
+                  <div class="modal-body">
+                    <div class="row justify-content-center">
+                      <div class="col-md-6 mb-4">
+                        <div class="resume-card biotech">
+                          <div class="resume-card-inner">
+                            <div class="resume-card-front">
+                              <div class="icon-circle">
+                                <i class="flaticon-analysis"></i>
+                              </div>
+                              <h3>Biotechnology</h3>
+                              <p>Research & Development Focus</p>
+                              <ul class="features">
+                                <li><i class="icon-check"></i> Research Experience</li>
+                                <li><i class="icon-check"></i> Lab Techniques</li>
+                                <li><i class="icon-check"></i> Scientific Publications</li>
+                              </ul>
+                            </div>
+                            <div class="resume-card-back">
+                              <h4>Download Biotech Resume</h4>
+                              <p>Specialized in biotechnology research and laboratory techniques</p>
+                              <a href="resumes/biotechnology_resume.pdf" class="download-btn" download>
+                                <i class="icon-download"></i>
+                                <span>Download Resume</span>
+                              </a>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="col-md-6 mb-4">
+                        <div class="resume-card programming">
+                          <div class="resume-card-inner">
+                            <div class="resume-card-front">
+                              <div class="icon-circle">
+                                <i class="flaticon-coding"></i>
+                              </div>
+                              <h3>Programming</h3>
+                              <p>Software Development Focus</p>
+                              <ul class="features">
+                                <li><i class="icon-check"></i> Python Expertise</li>
+                                <li><i class="icon-check"></i> Project Portfolio</li>
+                                <li><i class="icon-check"></i> Technical Skills</li>
+                              </ul>
+                            </div>
+                            <div class="resume-card-back">
+                              <h4>Download Programming Resume</h4>
+                              <p>Focused on Python development and software engineering</p>
+                              <a href="resumes/programming_resume.pdf" class="download-btn" download>
+                                <i class="icon-download"></i>
+                                <span>Download Resume</span>
+                              </a>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -174,11 +993,11 @@
                   <span class="flaticon-graduation-cap"></span>
                 </div>
                 <div class="text pl-3">
-                  <h2>NED University of Engineering & Technology</h2>
-                  <span class="position">Bachelor of Engineering</span>
-                  <p><strong>Computer Systems Engineering</strong></p>
-                  <p>Karachi - Pakistan</p>
-                  <span class="date">2016-2020 (October)</span>
+                  <h2>Bannari Amman Institute of Technology</h2>
+                  <span class="position">Bachelor of Technology</span>
+                  <p><strong>Biotechnology</strong></p>
+                  <p>Tamil Nadu - India</p>
+                  <span class="date">2022-2026 (July)</span>
                 </div>
               </div>
               <div class="resume-wrap d-flex ftco-animate">
@@ -188,11 +1007,11 @@
                   <span class="flaticon-book"></span>
                 </div>
                 <div class="text pl-3">
-                  <h2>Adamjee Govt. Science College</h2>
-                  <span class="position">Intermediate</span>
-                  <p><strong>Pre-Engineering</strong></p>
-                  <p>Karachi - Pakistan</p>
-                  <span class="date">2014-2016</span>
+                  <h2>K.L.N Vidyalaya CBSE School</h2>
+                  <span class="position">SSLC</span>
+                  <p><strong>Percentage - 72.4</strong></p>
+                  <p>Tamil Nadu - India</p>
+                  <span class="date">2021-2022 (June)</span>
                 </div>
               </div>
               <div class="resume-wrap d-flex ftco-animate">
@@ -202,11 +1021,11 @@
                   <span class="flaticon-book"></span>
                 </div>
                 <div class="text pl-3">
-                  <h2>Merit 'n' Merit School</h2>
-                  <span class="position">Matriculation</span>
-                  <p><strong>Science</strong></p>
-                  <p>Karachi - Pakistan</p>
-                  <span class="date">2011-2014</span>
+                  <h2>K.L.N Vidyalaya CBSE School</h2>
+                  <span class="position">HSLC</span>
+                  <p><strong>Percentage - 75</strong></p>
+                  <p>Tamil Nadu - India</p>
+                  <span class="date">2019-2020 (March)</span>
                 </div>
               </div>
             </div>
@@ -220,69 +1039,12 @@
                   <span class="flaticon-suitcase"></span>
                 </div>
                 <div class="text pl-3">
-                  <h2>Software Engineer</h2>
-                  <span class="position">Geeks of Kolachi</span>
-                  <p class="date">August 2021 - Present</p>
-                </div>
-              </div>
-              <div class="resume-wrap d-flex ftco-animate">
-                <div
-                  class="icon d-flex align-items-center justify-content-center"
-                >
-                  <span class="flaticon-suitcase"></span>
-                </div>
-                <div class="text pl-3">
-                  <h2>Associate Software Engineer</h2>
-                  <span class="position">TPS Worldwide</span>
-                  <p class="date">Dec 2020 - May 2021</p>
-                  <div class="c d-flex ftco-animate">
-                    <div
-                      class="icon d-flex align-items-center justify-content-center"
-                    >
-                      <span class="flaticon-suitcase"></span>
-                    </div>
-                    <div class="text pl-3">
-                      <h2>Intern</h2>
-                      <span class="position">TPS Worldwide</span>
-                      <p class="date">Sept 2019 - Oct 2019</p>
-                      <ul>
-                        <li>
-                          Worked as support for their Intranet portal
-                          (TPSConnect)
-                        </li>
-                        <li>
-                          Created SharePoint MasterPages using SharePoint
-                          Designer
-                        </li>
-                        <li>Developed Custom SharePoint WebParts</li>
-                      </ul>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="resume-wrap d-flex ftco-animate">
-                <div
-                  class="icon d-flex align-items-center justify-content-center"
-                >
-                  <span class="flaticon-suitcase"></span>
-                </div>
-                <div class="text pl-3">
-                  <h2>Intern</h2>
-                  <span class="position">Gaditek</span>
-                  <p class="date">Sept 2018 - Oct 2018</p>
-                  <ul>
-                    <li>
-                      Took requirements from HR for development of Automated
-                      Probation System. Made Flowcharts, UI designs for the
-                      module
-                    </li>
-                    <li>
-                      Demonstrated iptables in CentOS 7 using a Virtual Machine
-                    </li>
-                    <li>
-                      Wrote a WhatsApp Chat Parser script using Python and Regex
-                    </li>
-                  </ul>
+                  <h2>Student Intern</h2>
+                  <span class="position">Infosys</span>
+                  <p class="date">November 2024 - January 2025</p>
+                  <p>Developed an Agile Project Management Dashboard using Python, Django, HTML, CSS, JavaScript, SQLite3.</p>
+                  <p>Automated work flows and created data visualizations with Matplotlib, Seaborn, Plotly.</p>
+                  <p> Applied Unittest & Pytest for testing; strengthened skills in Agile methodologies and sprint planning.</p> 
                 </div>
               </div>
             </div>
@@ -293,22 +1055,8 @@
                 <div class="col">
                   <img
                     class="img-fluid grow"
-                    src="images/skills/javascript.png"
-                    title="JavaScript"
-                  />
-                </div>
-                <div class="col">
-                  <img
-                    class="img-fluid grow"
-                    src="images/skills/node.png"
-                    title="NodeJS"
-                  />
-                </div>
-                <div class="col">
-                  <img
-                    class="img-fluid grow"
-                    src="images/skills/react.png"
-                    title="React"
+                    src="images/skills/python.png"
+                    title="Python"
                   />
                 </div>
                 <div class="col">
@@ -328,8 +1076,22 @@
                 <div class="col">
                   <img
                     class="img-fluid grow"
-                    src="images/skills/bootstrap.png"
-                    title="Bootstrap"
+                    src="images/skills/javascript.png"
+                    title="JavaScript"
+                  />
+                </div>
+                <div class="col">
+                  <img
+                    class="img-fluid grow"
+                    src="images/skills/django.png"
+                    title="Django"
+                  />
+                </div>
+                <div class="col">
+                  <img
+                    class="img-fluid grow"
+                    src="images/skills/flask.png"
+                    title="Flask"
                   />
                 </div>
               </div>
@@ -337,83 +1099,29 @@
                 <div class="col">
                   <img
                     class="img-fluid grow"
-                    src="images/skills/cplusplus.png"
-                    title="C++"
-                  />
-                </div>
-                <div class="col">
-                  <img class="img-fluid grow" src="images/skills/c.png" title="C" />
-                </div>
-                <div class="col">
-                  <img
-                    class="img-fluid grow"
-                    src="images/skills/csharp.png"
-                    title="C#"
+                    src="images/skills/mysql.png"
+                    title="MySQL"
                   />
                 </div>
                 <div class="col">
                   <img
                     class="img-fluid grow"
-                    src="images/skills/photoshop.png"
-                    title="Photoshop"
+                    src="images/skills/postgresql.png"
+                    title="PostgreSQL"
                   />
                 </div>
                 <div class="col">
                   <img
                     class="img-fluid grow"
-                    src="images/skills/lightroom.png"
-                    title="Lightroom"
+                    src="images/skills/sql.png"
+                    title="SQL"
                   />
                 </div>
                 <div class="col">
                   <img
                     class="img-fluid grow"
-                    src="images/skills/illustrator.png"
-                    title="Illustrator"
-                  />
-                </div>
-              </div>
-              <div class="row mb-4 ftco-animate">
-                <div class="col">
-                  <img
-                    class="img-fluid grow"
-                    src="images/skills/mongo.png"
-                    title="Mongo DB"
-                  />
-                </div>
-                <div class="col">
-                  <img
-                    class="img-fluid grow"
-                    src="images/skills/firebase.png"
-                    title="FireBase"
-                  />
-                </div>
-                <div class="col">
-                  <img
-                    class="img-fluid grow"
-                    src="images/skills/linux.png"
-                    title="Linux"
-                  />
-                </div>
-                <div class="col">
-                  <img
-                    class="img-fluid grow"
-                    src="images/skills/dart.png"
-                    title="Dart"
-                  />
-                </div>
-                <div class="col">
-                  <img
-                    class="img-fluid grow"
-                    src="images/skills/flutter.png"
-                    title="Flutter"
-                  />
-                </div>
-                <div class="col">
-                  <img
-                    class="img-fluid grow"
-                    src="images/skills/java.png"
-                    title="Java"
+                    src="images/skills/notion.png"
+                    title="Notion"
                   />
                 </div>
               </div>
@@ -604,7 +1312,7 @@
               </div>
               <div>
                 <h3 class="mb-4">Contact Number</h3>
-                <p><a>+92 XXX XXXXXXX</a></p>
+                <p><a>+91 6379303505</a></p>
               </div>
             </div>
           </div>
@@ -617,7 +1325,7 @@
               </div>
               <div>
                 <h3 class="mb-4">Email Address</h3>
-                <p><a href="">test@gmail.com</a></p>
+                <p><a href="">keeistu25@gmail.com</a></p>
               </div>
             </div>
           </div>
@@ -630,7 +1338,7 @@
               </div>
               <div>
                 <h3 class="mb-4">Website</h3>
-                <p><a>ahsankhan.me</a></p>
+                <p><a>keeistu.me</a></p>
               </div>
             </div>
           </div>
@@ -679,7 +1387,7 @@
                   value="Send Message"
                   class="btn btn-primary py-3 px-5"
                 />
-                <input type="hidden" name="_next" value="//ahsankhan.me" />
+                <input type="hidden" name="_next" value="//keeistu.me" />
               </div>
             </form>
           </div>
@@ -687,7 +1395,7 @@
           <div class="col-md-6 d-flex">
             <div
               class="img"
-              style="background-image: url(images/about.jpeg)"
+              style="background-image: url(images/my-photo.jpeg)"
             ></div>
           </div>
         </div>
@@ -706,13 +1414,13 @@
                 class="ftco-footer-social list-unstyled float-md-left float-lft"
               >
                 <li class="ftco-animate">
-                  <a href="https://github.com/ahsankhan26" target="_blank"
+                  <a href="https://github.com/KeeNalytiq" target="_blank"
                     ><span class="icon-github"></span
                   ></a>
                 </li>
                 <li class="ftco-animate">
                   <a
-                    href="https://www.linkedin.com/in/ahsankhan26/"
+                    href="https://www.linkedin.com/in/keeistu17/"
                     target="_blank"
                     ><span class="icon-linkedin-square"></span
                   ></a>
